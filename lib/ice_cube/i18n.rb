@@ -1,11 +1,22 @@
 module IceCube
   module I18n
-    def self.t(*args)
-      backend.t(*args)
-    end
 
-    def self.l(*args)
-      backend.l(*args)
+    if RUBY_VERSION < '2.7'
+      def self.t(*args)
+        backend.t(*args)
+      end
+
+      def self.l(*args)
+        backend.l(*args)
+      end
+    else
+      def self.t(...)
+        backend.t(...)
+      end
+
+      def self.l(...)
+        backend.l(...)
+      end
     end
 
     def self.backend

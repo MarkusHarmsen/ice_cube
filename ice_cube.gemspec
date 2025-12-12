@@ -12,13 +12,13 @@ Gem::Specification.new do |s|
   s.homepage      = 'http://seejohnrun.github.com/ice_cube/'
   s.license       = 'MIT'
 
-  s.version       = IceCube::VERSION
-  s.platform      = Gem::Platform::RUBY
-  s.files         = Dir['lib/**/*.rb', 'config/**/*.yml']
-  s.test_files    = Dir.glob('spec/*.rb')
+  s.metadata['changelog_uri'] = 'https://github.com/ice-cube-ruby/ice_cube/blob/master/CHANGELOG.md'
+  s.metadata['wiki_uri'] = 'https://github.com/ice-cube-ruby/ice_cube/wiki'
+
+  s.version = IceCube::VERSION
+  s.platform = Gem::Platform::RUBY
+  s.files = Dir['lib/**/*.rb', 'config/**/*.yml']
   s.require_paths = ['lib']
-  s.has_rdoc      = true
-  s.rubyforge_project = "ice-cube"
 
   s.add_development_dependency('rake')
   s.add_development_dependency('rspec', '> 3')

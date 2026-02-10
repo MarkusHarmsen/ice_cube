@@ -32,16 +32,16 @@ module IceCube
 
     def self.ical_utc_format(time)
       time = time.dup.utc
-      IceCube::I18n.l(time, format: '%Y%m%dT%H%M%SZ') # utc time
+      time.strftime('%Y%m%dT%H%M%SZ') # utc time
     end
 
     def self.ical_format(time, force_utc)
       time = time.dup.utc if force_utc
       if time.utc?
-        ":#{IceCube::I18n.l(time, format: '%Y%m%dT%H%M%SZ')}" # utc time
+        ":#{time.strftime('%Y%m%dT%H%M%SZ')}" # utc time
       else
         time_zone = time.respond_to?(:time_zone) ? time.time_zone.name : time.zone
-        ";TZID=#{time_zone}:#{IceCube::I18n.l(time, format: '%Y%m%dT%H%M%S')}" # local time specified
+        ";TZID=#{time_zone}:#{time.strftime('%Y%m%dT%H%M%S')}" # local time specified
       end
     end
 

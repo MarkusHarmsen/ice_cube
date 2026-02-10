@@ -132,10 +132,13 @@ module IceCube
     # keep it.  If it was serialized with a different offset than local TZ it
     # will lose the zone and not support DST.
     def self.restore_deserialized_offset(time, orig_offset_str)
-      return time if time.respond_to?(:time_zone) ||
-                     time.getlocal(orig_offset_str).utc_offset == time.utc_offset
-      warn "IceCube: parsed Time from nonlocal TZ. Use ActiveSupport to fix DST at: #{ caller[0] }"
-      time.localtime(orig_offset_str)
+      return time if time.respond_to?(:time_zone)
+      if time.getlocal.utc_offset == time.getlocal(orig_offset_str).utc_offset
+        time.localtime
+      else
+        warn "IceCube: parsed Time from nonlocal TZ. Use ActiveSupport to fix DST at: #{ caller[0] }"
+        time.localtime(orig_offset_str)
+      end
     end
 
     # Get the beginning of a date

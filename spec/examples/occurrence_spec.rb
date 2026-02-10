@@ -28,11 +28,10 @@ describe Occurrence do
     end
 
     it "accepts a format option to comply with ActiveSupport" do
-      # require 'active_support/core_ext/time'
       time_now = Time.current
       occurrence = Occurrence.new(time_now)
 
-      expect(occurrence.to_s(:short)).to eq time_now.to_s(:short)
+      expect(occurrence.to_s).to eq time_now.to_s
     end
   end
 

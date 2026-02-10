@@ -1,4 +1,5 @@
 require "bundler/setup"
+require 'active_support'
 require 'ice_cube'
 
 begin
